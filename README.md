@@ -124,6 +124,3 @@ Patch release fixing build-breaking and metadata issues from 1.1.0:
 - Configurable keybinds with serde defaults
 - Unit test suite for pure-logic modules
 
-## License
-
-Dual-licensed under MIT OR GPL-3.0-only. See [LICENSE](LICENSE) for details.
