@@ -1,0 +1,56 @@
+# Maintainer: pac-manager contributors <noreply@github.com>
+# Contributor: Your Name <you@example.com>
+#
+# AUR submission notes:
+#   1. Tag the release on GitHub as v$pkgver
+#   2. Download the auto-generated tarball and run `sha256sum` on it
+#   3. Paste the hash into sha256sums below
+#   4. Run `makepkg --printsrcinfo > .SRCINFO`
+#   5. Upload PKGBUILD + .SRCINFO to AUR
+
+pkgname=pac-manager
+pkgver=1.2.0
+pkgrel=1
+pkgdesc="Intelligent TUI system manager for Arch Linux — packages, processes, services, anomaly detection"
+arch=('x86_64')
+url="https://github.com/pac-manager/pac-manager"
+license=('MIT' 'GPL-3.0-only')
+depends=('pacman' 'systemd' 'bash')
+optdepends=(
+    'libnotify: desktop notifications for anomalies (provides notify-send)'
+    'yay: AUR search and install support'
+    'paru: AUR search and install support (alternative to yay)'
+    'pacman-contrib: paccache cache cleaning (P key on Dashboard)'
+)
+makedepends=('rust' 'cargo')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+# Replace the placeholder below with the real sha256 of the release tarball:
+#   sha256sum pac-manager-1.1.1.tar.gz
+sha256sums=('a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2')
+
+build() {
+    cd "$pkgname-$pkgver"
+    cargo build --release --locked
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    cargo test --release --locked
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+
+    # Binary
+    install -Dm755 "target/release/$pkgname" "$pkgdir/usr/bin/$pkgname"
+
+    # Default config
+    install -Dm644 "config/pac-manager.toml" \
+        "$pkgdir/usr/share/$pkgname/pac-manager.toml"
+
+    # License (dual MIT / GPL-3.0)
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+    # Shell completions (if the binary supports them in a future release)
+    # install -Dm644 "completions/_$pkgname" "$pkgdir/usr/share/zsh/site-functions/_$pkgname"
+}

@@ -1,0 +1,92 @@
+# pac-manager configuration
+# All values are optional — defaults are used when a field or the entire
+# file is missing. You only need to declare the values you want to override.
+#
+# Place this file at: ~/.config/pac-manager/pac-manager.toml
+
+[thresholds]
+# Anomaly detection thresholds (percentages, 0–100)
+# A value exceeding the warn threshold triggers a warning anomaly.
+# A value exceeding the crit threshold triggers a critical anomaly.
+# The anomaly must be sustained for 5 consecutive ticks before it fires.
+cpu_warn  = 70
+cpu_crit = 90
+mem_warn  = 75
+mem_crit = 90
+disk_warn = 80
+disk_crit = 95
+swap_warn = 50
+load_warn = 5
+load_crit = 10
+# Per-process thresholds (used for process-level alerts)
+proc_cpu_crit = 80
+proc_mem_crit = 50
+
+[notifications]
+# Desktop notifications via notify-send (requires libnotify)
+enabled    = true
+disk_alert = true
+
+[monitoring]
+# Seconds between system stats refresh (minimum 1)
+stats_interval_secs = 1
+# TUI input poll interval in milliseconds (minimum 50)
+refresh_rate_ms = 150
+# Maximum health records to retain in the database
+# Older records are pruned automatically
+history_keep_records = 10000
+
+[snapshots]
+# Maximum number of snapshots to keep; oldest are pruned automatically
+keep_count = 20
+# Default label prefix for auto-created snapshots
+auto_label = "manual"
+# paccache: how many old versions of each package to keep in the cache
+# when running the paccache cleanup command
+paccache_keep = 2
+
+[keybinds]
+# All keybinds are single-character. Modifier keys (Ctrl, Alt) are not
+# supported. To override, uncomment and change the character.
+# Same key can be used on different tabs for different actions.
+
+# Global
+# quit    = "q"
+# refresh = "r"
+
+# Packages tab
+# pkg_install = "i"
+# pkg_remove  = "d"
+# pkg_upgrade = "u"
+# pkg_orphans = "o"
+# pkg_files   = "f"
+# search      = "/"
+
+# Processes tab
+# proc_sort_cpu  = "c"
+# proc_sort_mem  = "m"
+# proc_sort_pid  = "p"
+# proc_sort_name = "n"
+# proc_kill      = "K"
+
+# Services tab
+# svc_stop    = "X"
+# svc_restart = "R"
+# svc_enable  = "e"
+# svc_disable = "D"
+# svc_journal = "L"
+
+# Snapshots tab
+# snap_create = "S"
+# snap_diff   = "D"
+
+# Pacman Log tab
+# log_all      = "a"
+# log_installs = "i"
+# log_upgrades = "u"
+# log_removes  = "r"
+# log_warnings = "w"
+
+# Config tab
+# cfg_backup     = "B"
+# export_health  = "E"

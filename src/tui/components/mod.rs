@@ -1,0 +1,9 @@
+pub mod config_editor;
+pub mod confirmation;
+pub mod dependency_tree;
+pub mod health_timeline;
+pub mod log_view;
+pub mod package_view;
+pub mod process_view;
+pub mod snapshot_diff;
+pub mod systemd_view;
